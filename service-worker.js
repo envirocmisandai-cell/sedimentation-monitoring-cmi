@@ -1,5 +1,5 @@
 
-const CACHE_NAME = 'sedimentation-cmi-shell-v3';
+const CACHE_NAME = 'sedimentation-cmi-shell-v4';
 
 const SHELL_FILES = [
   './',
