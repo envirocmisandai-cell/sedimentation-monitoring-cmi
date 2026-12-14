@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#123b32">
+  <meta name="description" content="Sedimentation Monitoring - CMI Site Sandai Environment Department">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon-192.png">
+  <title>Sedimentation Monitoring CMI</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { width:100%; height:100%; margin:0; background:#123b32; font-family:Arial,sans-serif; }
+    .loading { position:fixed; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; color:white; z-index:1; }
+    .loading img { width:64px; height:64px; border-radius:14px; }
+    .loading p { margin:0; font-size:14px; }
+    iframe { position:fixed; inset:0; width:100%; height:100%; border:0; background:#f3f6f8; z-index:2; }
+  </style>
+</head>
+<body>
+  <div class="loading" id="loading">
+    <img src="./icon-192.png" alt="CMI">
+    <strong>SEDIMENTATION MONITORING</strong>
+    <p>CMI SITE SANDAI | ENVIRONMENT DEPARTMENT</p>
+    <p>Memuat aplikasi...</p>
+  </div>
+  <iframe
+    id="appFrame"
+    title="Sedimentation Monitoring CMI"
+    src="https://script.google.com/macros/s/AKfycbxym9PwS3xCcFhRfIAlrSIKldsJwDvM152hpFEgtiHCLblhU3UPbycoNrBouhlCTTRXJQ/exec"
+    allow="camera; geolocation"
+    referrerpolicy="strict-origin-when-cross-origin">
+  </iframe>
+  <script>
+    const frame = document.getElementById('appFrame');
+    frame.addEventListener('load', () => {
+      document.getElementById('loading').style.display = 'none';
+    });
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./service-worker.js').catch(err => console.warn('Service worker:', err));
+      });
+    }
+  </script>
+</body>
+</html>
