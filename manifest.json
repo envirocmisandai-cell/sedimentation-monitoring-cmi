@@ -1,8 +1,9 @@
+
 {
   "id": "./",
-  "name": "Sedimentation Monitoring CMI",
-  "short_name": "Sediment CMI",
-  "description": "CMI Site Sandai | Environment Department",
+  "name": "Monitoring Sedimentasi",
+  "short_name": "Monitoring Sedimentasi",
+  "description": "Monitoring Sedimentasi - CMI Site Sandai | Environment Department",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
